@@ -1,0 +1,22 @@
+name: landscape
+# see https://documentation.ubuntu.com/rockcraft/en/1.14.0/explanation/bases/
+# for more information about bases and using 'bare' bases for chiselled rocks
+base: ubuntu@24.04 # the base environment for this rock
+version: "0.1" # just for humans. Semantic versioning is recommended
+summary: Manage your Ubuntu fleet at scale.
+description: |
+    This is an OCI compliant image for Landscape built using Ubuntu 24.04
+platforms:
+    amd64:
+    arm64:
+
+package-repositories:
+    - type: apt
+      ppa: landscape/self-hosted-25.10
+      priority: always
+
+parts:
+    landscape:
+        plugin: nil
+        stage-packages:
+            - landscape-server
